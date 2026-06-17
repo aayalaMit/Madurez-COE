@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluación de Madurez COE — Inverfin</title>
+<title>Evaluación de Madurez COE — Inverfin 2026</title>
 <style>
   :root {
     --navy: #1A3A6B;
@@ -17,752 +17,631 @@
     --gray-300: #c2c0b6;
     --gray-100: #f1efe8;
     --gray-50: #f8f7f4;
-    --white: #ffffff;
-    --radius: 10px;
-    --radius-sm: 6px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--gray-50);
     color: var(--gray-700);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.55;
   }
+
+  /* ── HEADER ── */
   .header {
     background: var(--navy-dark);
-    color: white;
-    padding: 32px 0 0;
+    padding: 22px 32px 0;
+    display: flex;
+    flex-direction: column;
   }
-  .header-inner { max-width: 820px; margin: 0 auto; padding: 0 32px; }
-  .header-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .header-top img { height: 36px; object-fit: contain; }
+  .header-meta { text-align: right; font-size: 11px; color: rgba(255,255,255,.38); line-height: 1.5; }
+  .header-title { font-size: 20px; font-weight: 700; color: white; margin-bottom: 3px; }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,.45); margin-bottom: 14px; }
+  .mission-strip {
+    padding: 10px 14px;
+    background: rgba(255,255,255,.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 16px;
+  }
+  .mission-label { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+  .mission-text { font-size: 13px; font-weight: 500; color: white; }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .full { grid-column: 1 / -1; }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e5e3dc;
+    padding: 18px 20px;
+  }
+  .card-title {
+    font-size: 10px;
+    font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 10px;
+    color: var(--gray-500);
+    margin-bottom: 12px;
   }
-  .header h1 {
-    font-size: 26px;
-    font-weight: 700;
+
+  /* ── HERO SCORE ── */
+  .hero {
+    background: var(--navy-dark);
+    border-radius: 10px;
+    padding: 22px 24px;
     color: white;
-    line-height: 1.2;
-    margin-bottom: 6px;
-  }
-  .nav-tabs {
     display: flex;
-    gap: 0;
-    border-top: 1px solid rgba(255,255,255,.1);
-    margin-top: 20px;
+    align-items: center;
+    gap: 20px;
   }
-  .nav-tab {
-    padding: 13px 20px;
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,.5);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all .2s;
-    white-space: nowrap;
-    user-select: none;
-  }
-  .nav-tab.active { color: white; border-bottom-color: var(--gold); }
-  .nav-tab:hover:not(.active) { color: rgba(255,255,255,.8); }
-
-  .content { max-width: 820px; margin: 0 auto; padding: 32px 32px; }
-  .section { display: none; }
-  .section.active { display: block; }
-
-  /* METHODOLOGY */
-  .method-intro {
-    background: white; border-radius: var(--radius);
-    border: 1px solid #e5e3dc; padding: 24px 28px; margin-bottom: 20px;
-  }
-  .method-intro h2 { font-size: 17px; font-weight: 600; color: var(--gray-900); margin-bottom: 8px; }
-  .method-intro p { color: var(--gray-500); font-size: 14px; line-height: 1.7; }
-
-  .levels-grid { border-radius: var(--radius); overflow: hidden; border: 1px solid #e5e3dc; margin-bottom: 20px; }
-  .level-row {
-    display: grid; grid-template-columns: 160px 1fr;
-    border-bottom: 1px solid #e5e3dc; background: white;
-  }
-  .level-row:last-child { border-bottom: none; }
-  .level-badge {
-    display: flex; flex-direction: column;
-    align-items: flex-start; justify-content: center;
-    padding: 16px 18px; border-right: 1px solid #e5e3dc;
-  }
-  .level-num { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
-  .level-name { font-size: 14px; font-weight: 700; }
-  .level-body { padding: 16px 18px; }
-  .level-desc { font-size: 13px; color: var(--gray-500); line-height: 1.55; }
-  .level-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  .tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: var(--gray-100); color: var(--gray-500); }
-
-  .lv1 .level-badge { background: #f4f3ef; } .lv1 .level-num { color: var(--gray-300); } .lv1 .level-name { color: var(--gray-500); }
-  .lv2 .level-badge { background: #ebe9e2; } .lv2 .level-num { color: var(--gray-500); } .lv2 .level-name { color: var(--gray-700); }
-  .lv3 .level-badge { background: #dce6f5; } .lv3 .level-num { color: var(--navy); } .lv3 .level-name { color: var(--navy); }
-  .lv4 .level-badge { background: var(--navy); } .lv4 .level-num { color: rgba(255,255,255,.6); } .lv4 .level-name { color: white; }
-  .lv5 .level-badge { background: var(--navy-dark); } .lv5 .level-num { color: var(--gold); } .lv5 .level-name { color: white; }
-  .lv4.current-target .level-badge::after { content: 'TARGET 2027'; font-size: 9px; font-weight: 700; background: var(--gold); color: var(--navy-dark); padding: 2px 7px; border-radius: 20px; margin-top: 5px; }
-
-  .dims-note {
-    background: var(--blue-pale); border-radius: var(--radius);
-    padding: 18px 22px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
-  }
-  .dim-title { font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
-  .dim-desc { font-size: 12px; color: var(--gray-500); }
-
-  /* ASSESSMENT */
-  .dimension-block {
-    background: white; border-radius: var(--radius);
-    border: 1px solid #e5e3dc; margin-bottom: 18px; overflow: hidden;
-  }
-  .dim-header {
-    padding: 16px 22px 13px; border-bottom: 1px solid #f0ede6;
-    display: flex; align-items: center; gap: 12px;
-    background: var(--blue-pale);
-  }
-  .dim-icon {
-    width: 34px; height: 34px; border-radius: 8px;
-    background: white; display: flex; align-items: center; justify-content: center;
-    font-size: 15px; flex-shrink: 0;
-    border: 1px solid rgba(26,58,107,.15);
-  }
-  .dim-header-text h3 { font-size: 14px; font-weight: 600; color: var(--navy); }
-  .dim-header-text p { font-size: 12px; color: var(--gray-500); margin-top: 1px; }
-
-  .question-block { padding: 16px 22px; border-bottom: 1px solid #f5f3ef; }
-  .question-block:last-child { border-bottom: none; }
-  .question-text { font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 10px; line-height: 1.45; }
-  .options-list { display: flex; flex-direction: column; gap: 6px; }
-  .option-label {
-    display: flex; align-items: flex-start; gap: 10px;
-    cursor: pointer; padding: 8px 11px;
-    border-radius: var(--radius-sm);
-    border: 1px solid #e5e3dc;
-    background: var(--gray-50);
-    transition: all .15s;
-    font-size: 13px; color: var(--gray-700); line-height: 1.4;
-  }
-  .option-label:hover { border-color: var(--navy); background: var(--blue-pale); }
-  .option-label input[type="radio"] { margin-top: 2px; accent-color: var(--navy); flex-shrink: 0; }
-  .option-label.selected { border-color: var(--navy); background: var(--blue-pale); color: var(--navy); font-weight: 500; }
-  .option-score { font-size: 10px; font-weight: 700; color: var(--gray-300); margin-left: auto; padding-left: 8px; white-space: nowrap; }
-  .option-label.selected .option-score { color: var(--navy); opacity: .6; }
-
-  .sticky-bar {
-    position: sticky; bottom: 0;
-    background: white; border-top: 1px solid #e5e3dc;
-    padding: 13px 32px;
-    display: flex; align-items: center; justify-content: space-between;
-    max-width: 100%; margin: 0 -32px; z-index: 10;
-  }
-  .progress-info { font-size: 13px; color: var(--gray-500); }
-  .progress-bar-wrap { width: 180px; height: 5px; background: var(--gray-100); border-radius: 3px; margin-top: 4px; }
-  .progress-bar-fill { height: 100%; background: var(--navy); border-radius: 3px; transition: width .3s; }
-  .btn {
-    padding: 10px 22px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
-    cursor: pointer; border: none; transition: all .15s;
-  }
-  .btn-primary { background: var(--red); color: white; }
-  .btn-primary:hover { background: #a00d24; }
-  .btn-primary:disabled { background: var(--gray-300); cursor: not-allowed; }
-  .btn-secondary { background: var(--gray-100); color: var(--gray-700); }
-  .btn-secondary:hover { background: var(--gray-300); }
-
-  /* RESULTS */
-  .result-hero {
-    background: var(--navy-dark); border-radius: var(--radius);
-    padding: 32px 28px; color: white; margin-bottom: 22px;
-    display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
-  }
-  .result-hero h2 { font-size: 21px; font-weight: 700; margin-bottom: 5px; }
-  .result-hero p { font-size: 13px; color: rgba(255,255,255,.6); }
-  .score-circle {
-    width: 96px; height: 96px; border-radius: 50%;
+  .hero-text { flex: 1; }
+  .hero-level { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+  .hero-name { font-size: 20px; font-weight: 700; line-height: 1.2; margin-bottom: 5px; }
+  .hero-desc { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.5; }
+  .hero-date { font-size: 11px; color: rgba(255,255,255,.3); margin-top: 6px; }
+  .score-ring {
+    width: 84px; height: 84px; border-radius: 50%;
     border: 3px solid var(--gold);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .score-num { font-size: 28px; font-weight: 700; color: white; line-height: 1; }
-  .score-label { font-size: 11px; color: var(--gold); margin-top: 2px; }
+  .score-big { font-size: 26px; font-weight: 700; color: white; line-height: 1; }
+  .score-sub { font-size: 10px; color: var(--gold); margin-top: 1px; }
 
-  .bars-card { background: white; border-radius: var(--radius); border: 1px solid #e5e3dc; padding: 22px; margin-bottom: 18px; }
-  .bars-card h3 { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 16px; }
-  .chart-row { display: grid; grid-template-columns: 155px 1fr 36px; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .chart-label { font-size: 12px; color: var(--gray-500); text-align: right; }
-  .chart-bar-bg { height: 9px; background: var(--gray-100); border-radius: 5px; overflow: hidden; }
-  .chart-bar-val { height: 100%; border-radius: 5px; background: var(--navy); transition: width 1s ease; }
-  .chart-score { font-size: 12px; font-weight: 600; color: var(--navy); }
-
-  .recs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-  .rec-card { background: white; border-radius: var(--radius); border: 1px solid #e5e3dc; padding: 18px; }
-  .rec-priority { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
-  .rec-card h4 { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 5px; }
-  .rec-card p { font-size: 12px; color: var(--gray-500); line-height: 1.55; }
-  .rec-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 20px; margin-top: 7px; }
-  .rec-high .rec-priority { color: var(--red); }
-  .rec-high .rec-tag { background: #FCEBEB; color: var(--red); }
-  .rec-med .rec-priority { color: #854F0B; }
-  .rec-med .rec-tag { background: #FAEEDA; color: #854F0B; }
-  .rec-low .rec-priority { color: var(--navy); }
-  .rec-low .rec-tag { background: var(--blue-pale); color: var(--navy); }
-
-  .msg-box-result {
-    border-left: 4px solid var(--red);
-    background: var(--blue-pale); border-radius: 0 var(--radius) var(--radius) 0;
-    padding: 16px 20px; margin-bottom: 20px;
+  /* ── MATURITY LADDER ── */
+  .ladder { display: flex; flex-direction: column; gap: 0; }
+  .ladder-row {
+    display: flex; align-items: stretch; gap: 0;
+    border-radius: 0; overflow: hidden;
+    margin-bottom: 3px; border-radius: 6px;
   }
-  .msg-box-result p { font-size: 14px; color: var(--navy); font-style: italic; line-height: 1.7; }
+  .ladder-badge {
+    width: 90px; flex-shrink: 0;
+    display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: center;
+    padding: 9px 12px;
+  }
+  .ladder-num { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
+  .ladder-name { font-size: 12px; font-weight: 700; }
+  .ladder-body { flex: 1; padding: 9px 12px; display: flex; align-items: center; }
+  .ladder-desc { font-size: 11px; color: var(--gray-500); line-height: 1.4; }
+
+  .lv1 .ladder-badge { background: #f0efeb; } .lv1 .ladder-num { color: var(--gray-300); } .lv1 .ladder-name { color: var(--gray-500); }
+  .lv2 .ladder-badge { background: #e5e3db; } .lv2 .ladder-num { color: var(--gray-500); } .lv2 .ladder-name { color: var(--gray-700); }
+  .lv3 .ladder-badge { background: #dce6f5; } .lv3 .ladder-num { color: var(--navy); } .lv3 .ladder-name { color: var(--navy); }
+  .lv4 .ladder-badge { background: var(--navy); } .lv4 .ladder-num { color: rgba(255,255,255,.55); } .lv4 .ladder-name { color: white; }
+  .lv5 .ladder-badge { background: var(--navy-dark); } .lv5 .ladder-num { color: var(--gold); } .lv5 .ladder-name { color: white; }
+
+  .ladder-row.is-current { border: 2px solid var(--gold); }
+  .ladder-row.is-current .ladder-body { background: #fffbea; }
+  .ladder-row.is-target { border: 2px solid var(--navy); }
+  .ladder-row.is-target .ladder-body { background: var(--blue-pale); }
+  .ladder-row:not(.is-current):not(.is-target) .ladder-body { background: white; border: 1px solid #eee; border-left: none; }
+
+  .level-pill {
+    font-size: 9px; font-weight: 700; padding: 2px 7px;
+    border-radius: 20px; margin-left: 8px; white-space: nowrap; flex-shrink: 0;
+  }
+  .pill-current { background: var(--gold); color: var(--navy-dark); }
+  .pill-target { background: var(--navy); color: white; }
+
+  /* ── DIM BARS ── */
+  .dim-row { margin-bottom: 10px; }
+  .dim-row:last-child { margin-bottom: 0; }
+  .dim-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .dim-label { font-size: 12px; color: var(--gray-700); }
+  .dim-score { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .bar-bg { height: 8px; background: var(--gray-100); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; background: var(--navy); }
+  .bar-fill.gap { background: var(--red); }
+
+  /* ── RECOMMENDATIONS ── */
+  .rec { padding: 12px 14px; border-radius: 8px; border: 1px solid #e5e3dc; margin-bottom: 10px; }
+  .rec:last-child { margin-bottom: 0; }
+  .rec-top { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .rec-badge { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 20px; flex-shrink: 0; }
+  .rec-high .rec-badge { background: #fcebeb; color: var(--red); }
+  .rec-med .rec-badge { background: #faeeda; color: #854F0B; }
+  .rec-low .rec-badge { background: var(--blue-pale); color: var(--navy); }
+  .rec-title { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+  .rec-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; }
+  .rec-phase { display: inline-block; font-size: 10px; color: var(--gray-500); margin-top: 5px; }
+
+  /* ── ROADMAP ── */
+  .roadmap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .phase { border-radius: 8px; padding: 12px 13px; border: 1px solid #e5e3dc; }
+  .phase-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .phase-dot { width: 22px; height: 22px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+  .phase-1 .phase-dot { background: var(--red); color: white; }
+  .phase-2 .phase-dot { background: var(--navy); color: white; }
+  .phase-3 .phase-dot { background: var(--navy-dark); color: var(--gold); }
+  .phase-1 { border-top: 3px solid var(--red); }
+  .phase-2 { border-top: 3px solid var(--navy); }
+  .phase-3 { border-top: 3px solid var(--navy-dark); }
+  .phase-title { font-size: 12px; font-weight: 600; color: var(--gray-900); }
+  .phase-year { font-size: 10px; color: var(--gray-500); }
+  .phase-item { font-size: 11px; color: var(--gray-500); margin-bottom: 4px; display: flex; gap: 5px; }
+  .phase-item::before { content: '·'; color: var(--gray-300); flex-shrink: 0; }
+
+  /* ── EXEC MESSAGE ── */
+  .exec-msg {
+    border-left: 4px solid var(--red);
+    background: var(--blue-pale);
+    border-radius: 0 8px 8px 0;
+    padding: 13px 16px;
+  }
+  .exec-msg p { font-size: 13px; color: var(--navy); font-style: italic; line-height: 1.65; }
+  .exec-msg .exec-author { font-size: 11px; color: var(--gray-500); margin-top: 6px; font-style: normal; }
+
+  /* ── QUESTIONS (collapsible) ── */
+  details { margin-bottom: 10px; }
+  summary {
+    cursor: pointer; list-style: none; padding: 11px 14px;
+    background: var(--blue-pale); border-radius: 7px;
+    font-size: 12px; font-weight: 600; color: var(--navy);
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(26,58,107,.12);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .chevron { margin-left: auto; font-size: 10px; color: var(--gray-300); transition: transform .2s; }
+  details[open] summary .chevron { transform: rotate(180deg); }
+  .q-block { padding: 10px 14px; border: 1px solid #eee; border-top: none; border-radius: 0 0 7px 7px; background: white; }
+  .q-item { margin-bottom: 12px; }
+  .q-item:last-child { margin-bottom: 0; }
+  .q-text { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 7px; }
+  .opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 9px; border-radius: 5px; border: 1px solid #eee; background: var(--gray-50); margin-bottom: 4px; font-size: 12px; cursor: pointer; transition: all .12s; }
+  .opt:hover { border-color: var(--navy); background: var(--blue-pale); }
+  .opt input { accent-color: var(--navy); margin-top: 2px; flex-shrink: 0; }
+  .opt.selected { border-color: var(--navy); background: var(--blue-pale); color: var(--navy); font-weight: 500; }
+  .opt-nv { font-size: 10px; font-weight: 700; color: var(--gray-300); margin-left: auto; padding-left: 6px; white-space: nowrap; }
+  .opt.selected .opt-nv { color: var(--navy); opacity: .5; }
+
+  .recalc-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--red); color: white; border: none;
+    padding: 10px 20px; border-radius: 7px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .15s; margin-top: 12px;
+  }
+  .recalc-btn:hover { background: #a00d24; }
 
   .print-btn {
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 7px;
     background: var(--navy); color: white; border: none;
-    padding: 11px 22px; border-radius: var(--radius-sm);
-    font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s;
+    padding: 9px 18px; border-radius: 7px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .print-btn:hover { background: var(--navy-dark); }
 
-  .result-date { font-size: 12px; color: rgba(255,255,255,.35); margin-top: 4px; }
-  .section-label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 8px; }
-
+  /* ── PRINT ── */
   @media print {
-    .nav-tabs, .sticky-bar, .print-btn, .btn { display: none !important; }
-    .section { display: block !important; }
-    .header { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    body { background: white; }
+    body { background: white; font-size: 11px; }
+    .page { padding: 16px; gap: 12px; }
+    details { page-break-inside: avoid; }
+    .recalc-btn, .print-btn { display: none; }
+    details[open] .q-block { display: block; }
   }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <div class="header">
-  <div class="header-inner">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;">
-      <img src="data:image/png;base64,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pXkCjezaz5XUecUdm1nyuo84pqeaj7XcrH9/4/cH837K8ipDkdm1nyuo84ph13/vu8ptU9EYb6b3UFjWU7MSzLR5ubfbfXbo6F8gA31UEAARD9RVRUVFVFTaiofgCKQ2jFVdSIkdSnZUSbO2XJ6dPH0kqtuILXXZNZUJFIvxJe1X8lK0BK02MVEGgnOHT9VGVOEwTaQM09H0VwAqqiuVfR5JTVcsaJ8VHZt8i7Dr02L7pGiJK2CZONXMyX0bPQTMWPwO9cEd/wDfYoiXA5m+oQe5T4ERpcZPkejH29ua8aS5fcdOC/7rGj+xMs+LdP8A0b8eJU0nqu7j9FoyYdUR+s3vC7YIvVYt3Buftfrdtl/TZfhOdPjOucmUNLTx87s3L9xikxekZoLu4rJHhVU/+nvCnJq11woqFutVVMcXHkq9sveTfUr2sv8Ad6pFR9a9jV+LHkzq2nMcqucrnKqqu+qkfNlA0aImdqkIcBdrld2KYXXGKZOjt0H1sv3N/PyEUrKqprJlmqpnyvXjcu93uQwggqmtnqT/ABHaObYpqno4acfwx17UABqLaQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABF//9k=" alt="Inverfin" style="height:40px;object-fit:contain;">
-      <div style="text-align:right;">
-        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.05em;">DIAGNÓSTICO INSTITUCIONAL</div>
-        <div style="font-size:11px;color:rgba(255,255,255,.4);">Plan Estratégico PMO · 2026</div>
-      </div>
+  <div style="max-width:900px;margin:0 auto;width:100%;">
+    <div class="header-top">
+      <img src="data:image/png;base64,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pXkCjezaz5XUecUdm1nyuo84pqeaj7XcrH9/4/cH837K8ipDkdm1nyuo84ph13/vu8ptU9EYb6b3UFjWU7MSzLR5ubfbfXbo6F8gA31UEAARD9RVRUVFVFTaiofgCKQ2jFVdSIkdSnZUSbO2XJ6dPH0kqtuILXXZNZUJFIvxJe1X8lK0BK02MVEGgnOHT9VGVOEwTaQM09H0VwAqqiuVfR5JTVcsaJ8VHZt8i7Dr02L7pGiJK2CZONXMyX0bPQTMWPwO9cEd/wDfYoiXA5m+oQe5T4ERpcZPkejH29ua8aS5fcdOC/7rGj+xMs+LdP8A0b8eJU0nqu7j9FoyYdUR+s3vC7YIvVYt3Buftfrdtl/TZfhOdPjOucmUNLTx87s3L9xikxekZoLu4rJHhVU/+nvCnJq11woqFutVVMcXHkq9sveTfUr2sv8Ad6pFR9a9jV+LHkzq2nMcqucrnKqqu+qkfNlA0aImdqkIcBdrld2KYXXGKZOjt0H1sv3N/PyEUrKqprJlmqpnyvXjcu93uQwggqmtnqT/ABHaObYpqno4acfwx17UABqLaQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABEAARAAEQABF//9k=" alt="Inverfin">
+      <div class="header-meta">DIAGNÓSTICO INSTITUCIONAL<br>Plan Estratégico PMO · 2026</div>
     </div>
-    <div class="header-badge">PMO · COE 2026</div>
-    <h1>Evaluación de Madurez COE</h1>
-    <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:18px;">Diagnóstico basado en OPM3 · Proyecto/Programa 1.1 — Acción 2</div>
-    <div style="padding:13px 16px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;margin-bottom:22px;">
-      <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;margin-bottom:3px;">Nuestra misión en el COE</div>
-      <div style="font-size:14px;font-weight:500;color:white;line-height:1.5;">"Convertir ideas en resultados rentables para el negocio"</div>
+    <div class="header-title">Evaluación de Madurez COE</div>
+    <div class="header-sub">Basado en OPM3 (PMI) · 18 dimensiones · Proyecto/Programa 1.1 — Acción 2</div>
+    <div class="mission-strip">
+      <div class="mission-label">Misión COE</div>
+      <div class="mission-text">"Convertir ideas en resultados rentables para el negocio"</div>
     </div>
-    <nav class="nav-tabs">
-      <div class="nav-tab active" onclick="showSection('methodology', this)">Metodología</div>
-      <div class="nav-tab" onclick="showSection('assessment', this)">Cuestionario</div>
-      <div class="nav-tab" id="tab-results" onclick="showSection('results', this)" style="display:none;">Resultados</div>
-    </nav>
   </div>
 </div>
 
-<div class="content">
+<!-- MAIN PAGE -->
+<div class="page">
 
-<!-- ============ METHODOLOGY ============ -->
-<div class="section active" id="section-methodology">
-  <div class="method-intro">
-    <h2>¿Qué mide este diagnóstico?</h2>
-    <p>Este instrumento evalúa el nivel de madurez de la PMO en su transición hacia un Centro de Excelencia (COE), basado en el marco <strong>OPM3</strong> (Organizational Project Management Maturity Model) del PMI. Se organiza en <strong>6 dimensiones clave</strong> con 18 preguntas, y produce un nivel de madurez del 1 al 5 con recomendaciones ejecutivas accionables.</p>
-  </div>
-
-  <div class="levels-grid">
-    <div class="level-row lv1">
-      <div class="level-badge"><div class="level-num">Nivel 1</div><div class="level-name">Inicial</div></div>
-      <div class="level-body"><div class="level-desc">Gestión reactiva y ad-hoc. Sin procesos estandarizados. El éxito depende de personas clave.</div>
-      <div class="level-tags"><span class="tag">Sin estándares</span><span class="tag">Reactivo</span></div></div>
-    </div>
-    <div class="level-row lv2">
-      <div class="level-badge"><div class="level-num">Nivel 2</div><div class="level-name">Básico</div></div>
-      <div class="level-body"><div class="level-desc">PMO operativa con estándares iniciales. Seguimiento básico sin gobernanza formal.</div>
-      <div class="level-tags"><span class="tag">PMO operativa</span><span class="tag">Estándares iniciales</span></div></div>
-    </div>
-    <div class="level-row lv3">
-      <div class="level-badge"><div class="level-num">Nivel 3</div><div class="level-name">Definido</div></div>
-      <div class="level-body"><div class="level-desc">Procesos estandarizados y gobernanza formal activa. Power BI y Azure DevOps integrados.</div>
-      <div class="level-tags"><span class="tag">Procesos estándar</span><span class="tag">Gobernanza formal</span><span class="tag">Power BI</span></div></div>
-    </div>
-    <div class="level-row lv4 current-target">
-      <div class="level-badge"><div class="level-num">Nivel 4</div><div class="level-name">Gestionado</div></div>
-      <div class="level-body"><div class="level-desc">KPIs estandarizados, comités activos y optimización de recursos basada en datos.</div>
-      <div class="level-tags"><span class="tag">KPIs estandarizados</span><span class="tag">Comités activos</span><span class="tag">Decisiones con datos</span></div></div>
-    </div>
-    <div class="level-row lv5">
-      <div class="level-badge"><div class="level-num">Nivel 5</div><div class="level-name">Optimizado</div></div>
-      <div class="level-body"><div class="level-desc">COE como habilitador estratégico. Mejora continua e innovación integradas al negocio.</div>
-      <div class="level-tags"><span class="tag">Habilitador estratégico</span><span class="tag">Innovación continua</span></div></div>
-    </div>
-  </div>
-
-  <div class="dims-note">
-    <div><div class="dim-title">🏛 Gobernanza</div><div class="dim-desc">Comités, decisiones y alineación estratégica</div></div>
-    <div><div class="dim-title">📋 Metodología</div><div class="dim-desc">Estándares, plantillas y ciclo de vida</div></div>
-    <div><div class="dim-title">📊 Métricas</div><div class="dim-desc">KPIs, tableros y analítica de portafolio</div></div>
-    <div><div class="dim-title">👥 Talento</div><div class="dim-desc">Competencias, certificaciones y roles COE</div></div>
-    <div><div class="dim-title">⚡ Agilidad</div><div class="dim-desc">Adaptación, células ágiles y gestión del cambio</div></div>
-    <div><div class="dim-title">💡 Innovación</div><div class="dim-desc">Mejora continua y valor estratégico</div></div>
-  </div>
-
-  <div style="margin-top:26px;text-align:center;">
-    <button class="btn btn-primary" style="font-size:15px;padding:12px 30px;" onclick="showSection('assessment', document.querySelector('.nav-tab:nth-child(2)'))">
-      Iniciar evaluación →
-    </button>
-  </div>
-</div>
-
-<!-- ============ ASSESSMENT ============ -->
-<div class="section" id="section-assessment">
-
-  <!-- D1: GOBERNANZA -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">🏛</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 1 — Gobernanza y estructura de decisión</h3>
-        <p>Comités, roles, alineación estratégica y revisión del portafolio</p>
+  <!-- HERO SCORE (full width) -->
+  <div class="full">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-level">Resultado diagnóstico · Junio 2026</div>
+        <div class="hero-name">Nivel 3 — Definido</div>
+        <div class="hero-desc">Inverfin cuenta con comité activo presidido por el CEO, dominio de Power BI, casos de negocio formales y oficina de mejora continua. La brecha principal es la gobernanza formal del portafolio y la separación de comités.</div>
+        <div class="hero-date">Evaluado el <span id="eval-date"></span></div>
       </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">1. ¿Cómo está estructurado el gobierno del portafolio de proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q1" value="1" onchange="updateProgress()"> Sin estructura formal; decisiones tomadas por una sola persona o de forma ad-hoc <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q1" value="2" onchange="updateProgress()"> Proceso básico pero no documentado ni consistente <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q1" value="3" onchange="updateProgress()"> Comité único (Innovación + Portafolio) activo con participación del CEO y directores <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q1" value="4" onchange="updateProgress()"> Comités diferenciados: Comité de Portafolio (directorio/estrategia) y Comité de Innovación (ampliado, multisectorial) <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q1" value="5" onchange="updateProgress()"> Gobernanza dinámica integrada a la estrategia corporativa con optimización en tiempo real <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">2. ¿Cómo se gestionan la alineación estratégica y los casos de negocio de las iniciativas?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q2" value="1" onchange="updateProgress()"> No existe proceso de alineación ni evaluación formal <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q2" value="2" onchange="updateProgress()"> Se considera informalmente al inicio de los proyectos <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q2" value="3" onchange="updateProgress()"> El departamento de proyectos elabora casos de negocio para iniciativas de alto impacto <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q2" value="4" onchange="updateProgress()"> Todos los proyectos del portafolio tienen caso de negocio con score de alineación y revisión periódica <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q2" value="5" onchange="updateProgress()"> El COE optimiza el portafolio en tiempo real según cambios estratégicos del negocio <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">3. ¿Con qué frecuencia y profundidad el liderazgo revisa el estado del portafolio?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q3" value="1" onchange="updateProgress()"> Solo ante crisis o auditorías <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q3" value="2" onchange="updateProgress()"> Revisiones esporádicas sin estructura formal <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q3" value="3" onchange="updateProgress()"> Reuniones regulares con agenda y tablero básico de portafolio <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q3" value="4" onchange="updateProgress()"> Revisiones con KPIs en tiempo real, decisiones documentadas y seguimiento de acuerdos <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q3" value="5" onchange="updateProgress()"> Visibilidad continua del portafolio integrada a la gestión estratégica ejecutiva <span class="option-score">Nv 5</span></label>
+      <div class="score-ring">
+        <div class="score-big">2.89</div>
+        <div class="score-sub">de 5.0</div>
       </div>
     </div>
   </div>
 
-  <!-- D2: METODOLOGÍA -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">📋</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 2 — Metodología y estandarización</h3>
-        <p>Ciclo de vida, plantillas, gestión de riesgos y marcos de trabajo</p>
+  <!-- LEFT COL: Maturity ladder + Dim scores -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <!-- Maturity ladder -->
+    <div class="card">
+      <div class="card-title">Escala de madurez OPM3</div>
+      <div class="ladder">
+        <div class="ladder-row lv1"><div class="ladder-badge"><div class="ladder-num">Nivel 1</div><div class="ladder-name">Inicial</div></div><div class="ladder-body"><div class="ladder-desc">Gestión ad-hoc, sin estándares, reactivo</div></div></div>
+        <div class="ladder-row lv2"><div class="ladder-badge"><div class="ladder-num">Nivel 2</div><div class="ladder-name">Básico</div></div><div class="ladder-body"><div class="ladder-desc">PMO operativa, estándares iniciales, seguimiento básico</div></div></div>
+        <div class="ladder-row lv3 is-current"><div class="ladder-badge"><div class="ladder-num">Nivel 3</div><div class="ladder-name">Definido</div></div><div class="ladder-body"><div class="ladder-desc">Procesos y gobernanza formal, BI integrado<span class="level-pill pill-current">● HOY</span></div></div></div>
+        <div class="ladder-row lv4 is-target"><div class="ladder-badge"><div class="ladder-num">Nivel 4</div><div class="ladder-name">Gestionado</div></div><div class="ladder-body"><div class="ladder-desc">KPIs avanzados, comités diferenciados, decisiones con datos<span class="level-pill pill-target">▶ 2027</span></div></div></div>
+        <div class="ladder-row lv5"><div class="ladder-badge"><div class="ladder-num">Nivel 5</div><div class="ladder-name">Optimizado</div></div><div class="ladder-body"><div class="ladder-desc">COE habilitador estratégico, innovación continua</div></div></div>
       </div>
     </div>
-    <div class="question-block">
-      <div class="question-text">4. ¿Qué tan estandarizado es el ciclo de vida y las plantillas de proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q4" value="1" onchange="updateProgress()"> Cada proyecto define su propio proceso; no hay plantillas comunes <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q4" value="2" onchange="updateProgress()"> Algunos estándares básicos pero con muchas variaciones entre equipos <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q4" value="3" onchange="updateProgress()"> Ciclo de vida documentado y biblioteca de plantillas centralizada en uso consistente <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q4" value="4" onchange="updateProgress()"> Variantes formales según tipo de proyecto integradas a herramientas (ADO, SharePoint) <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q4" value="5" onchange="updateProgress()"> Metodología se optimiza continuamente con datos históricos y benchmarks externos <span class="option-score">Nv 5</span></label>
+
+    <!-- Dim bars -->
+    <div class="card">
+      <div class="card-title">Resultado por dimensión</div>
+      <div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Gobernanza</span><span class="dim-score">3.0</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+      </div><div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Metodología</span><span class="dim-score">2.7</span></div>
+        <div class="bar-bg"><div class="bar-fill  gap" style="width:53%"></div></div>
+      </div><div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Métricas y analítica</span><span class="dim-score">2.7</span></div>
+        <div class="bar-bg"><div class="bar-fill  gap" style="width:53%"></div></div>
+      </div><div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Talento y capacidades</span><span class="dim-score">3.0</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+      </div><div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Agilidad organizacional</span><span class="dim-score">3.0</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+      </div><div class="dim-row">
+        <div class="dim-top"><span class="dim-label">Conocimiento y valor</span><span class="dim-score">3.0</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--gray-500);">
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--navy);display:inline-block;"></span>En nivel o superior</span>
+        <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--red);display:inline-block;"></span>Brecha a atender</span>
       </div>
     </div>
-    <div class="question-block">
-      <div class="question-text">5. ¿Cómo se gestionan los riesgos a nivel de proyecto y portafolio?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q5" value="1" onchange="updateProgress()"> Se atienden solo cuando ya se convirtieron en problemas <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q5" value="2" onchange="updateProgress()"> Se identifican al inicio pero sin seguimiento sistemático <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q5" value="3" onchange="updateProgress()"> Matriz de riesgos activa con probabilidad, impacto y planes de mitigación <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q5" value="4" onchange="updateProgress()"> Gestión integrada al portafolio con alertas automatizadas y escalamiento formal <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q5" value="5" onchange="updateProgress()"> Modelos predictivos de riesgos con aprendizaje de proyectos anteriores <span class="option-score">Nv 5</span></label>
+
+  </div>
+
+  <!-- RIGHT COL: Recommendations + Executive message -->
+  <div style="display:flex;flex-direction:column;gap:16px;">
+
+    <div class="card">
+      <div class="card-title">Recomendaciones prioritarias</div>
+      <div class="rec rec-high">
+        <div class="rec-top"><span class="rec-badge">ALTA</span><span class="rec-title">Separar Comité de Portafolio e Innovación</span></div>
+        <div class="rec-desc">Crear un Comité de Portafolio enfocado en decisiones de inversión estratégica (alta dirección). Ampliar el Comité de Innovación a todos los sectores y niveles para maximizar la captura de ideas.</div>
+        <div class="rec-phase">⟶ Fase 1 · 2026</div>
+      </div>
+      <div class="rec rec-high">
+        <div class="rec-top"><span class="rec-badge">ALTA</span><span class="rec-title">Formalizar gobernanza del portafolio</span></div>
+        <div class="rec-desc">Documentar roles, criterios de decisión y SLAs de escalamiento. La brecha en gobernanza es el principal inhibidor para avanzar del nivel 3 al 4 en 2027.</div>
+        <div class="rec-phase">⟶ Fase 1 · 2026</div>
+      </div>
+      <div class="rec rec-med">
+        <div class="rec-top"><span class="rec-badge">MEDIA</span><span class="rec-title">Estandarizar KPIs en Power BI</span></div>
+        <div class="rec-desc">Con el dominio BI instalado, estandarizar KPIs del portafolio (SPI, CPI, ROI realizado) y automatizar su captura desde Azure DevOps. El tablero ya existe; falta la capa de gobernanza de métricas.</div>
+        <div class="rec-phase">⟶ Fase 1-2 · 2026–2027</div>
+      </div>
+      <div class="rec rec-med">
+        <div class="rec-top"><span class="rec-badge">MEDIA</span><span class="rec-title">Consolidar células ágiles con TI</span></div>
+        <div class="rec-desc">Agregar métricas de velocidad y cadencias formales a las células en despliegue. Nombrar Product Owners del negocio en cada célula para integrar co-creación real.</div>
+        <div class="rec-phase">⟶ Fase 2 · 2027</div>
       </div>
     </div>
-    <div class="question-block">
-      <div class="question-text">6. ¿Con qué consistencia se aplican marcos ágiles en los proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q6" value="1" onchange="updateProgress()"> No se aplican metodologías ágiles <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q6" value="2" onchange="updateProgress()"> Algunos equipos aplican Scrum o Kanban de forma independiente y sin coordinación <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q6" value="3" onchange="updateProgress()"> Primeras células ágiles desplegadas en coordinación con TI; marco en proceso de consolidación <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q6" value="4" onchange="updateProgress()"> Células ágiles formales con cadencias establecidas, métricas de velocidad y sponsor ejecutivo <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q6" value="5" onchange="updateProgress()"> Agilidad organizacional a escala; la distinción TI/negocio es irrelevante en los equipos <span class="option-score">Nv 5</span></label>
+
+    <div class="card">
+      <div class="card-title">Mensaje ejecutivo</div>
+      <div class="exec-msg">
+        <p>"Inverfin tiene capacidades sólidas: dominio de BI, casos de negocio formales, comité activo presidido por el CEO y oficina de mejora continua. La brecha crítica es la gobernanza formal del portafolio. Separar el Comité de Portafolio del de Innovación es la acción que nos lleva del nivel 3 al 4 en 2027 y consolida al COE como habilitador estratégico del negocio."</p>
+        <div class="exec-author">— Para presentar en comité directivo · Plan Estratégico PMO/COE 2026</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROADMAP (full width) -->
+  <div class="full">
+    <div class="card">
+      <div class="card-title">Roadmap de implementación 2026–2028</div>
+      <div class="roadmap">
+        <div class="phase phase-1">
+          <div class="phase-header"><div class="phase-dot">F1</div><div><div class="phase-title">Fundacional</div><div class="phase-year">2026 · Nivel 3 → consolidar</div></div></div>
+          <div class="phase-item">Separar comités Portafolio / Innovación</div>
+          <div class="phase-item">Formalizar gobernanza y roles COE</div>
+          <div class="phase-item">Estandarizar KPIs en Power BI</div>
+          <div class="phase-item">Ampliar Comité de Innovación a todos los niveles</div>
+        </div>
+        <div class="phase phase-2">
+          <div class="phase-header"><div class="phase-dot">F2</div><div><div class="phase-title">Escalamiento</div><div class="phase-year">2027 · Nivel 3 → 4 (target)</div></div></div>
+          <div class="phase-item">Gestión avanzada de portafolio con datos</div>
+          <div class="phase-item">Células ágiles formales con Product Owners</div>
+          <div class="phase-item">Dashboard ejecutivo ROI / valor generado</div>
+          <div class="phase-item">Rutas de certificación COE activas</div>
+        </div>
+        <div class="phase phase-3">
+          <div class="phase-header"><div class="phase-dot">F3</div><div><div class="phase-title">Consolidación</div><div class="phase-year">2028 · Nivel 4 → 5</div></div></div>
+          <div class="phase-item">Analítica predictiva del portafolio</div>
+          <div class="phase-item">Academia COE interna</div>
+          <div class="phase-item">COE como socio estratégico del directorio</div>
+          <div class="phase-item">Innovación continua sistematizada</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- D3: MÉTRICAS -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">📊</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 3 — Métricas y analítica de portafolio</h3>
-        <p>KPIs, tableros, medición de valor y gestión del conocimiento</p>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">7. ¿Cómo es la capacidad de analítica e indicadores del portafolio?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q7" value="1" onchange="updateProgress()"> Sin KPIs ni tableros formales; reportes manuales <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q7" value="2" onchange="updateProgress()"> Reportes en Excel con medición básica de cronograma y presupuesto <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q7" value="3" onchange="updateProgress()"> Dominio de Power BI; indicadores de negocio diseñados, tablero de portafolio accesible a directivos <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q7" value="4" onchange="updateProgress()"> Tablero en tiempo real con drill-down, KPIs estandarizados, benchmarks históricos y alertas automáticas <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q7" value="5" onchange="updateProgress()"> Analítica predictiva con modelos de escenarios y simulación de impacto de decisiones <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">8. ¿Cómo se mide y comunica el valor/ROI generado por los proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q8" value="1" onchange="updateProgress()"> No se mide el valor generado <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q8" value="2" onchange="updateProgress()"> Se estima el ROI al inicio pero no se valida al cierre <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q8" value="3" onchange="updateProgress()"> Proceso de medición de beneficios post-implementación en proyectos de alto impacto <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q8" value="4" onchange="updateProgress()"> Dashboard ejecutivo con ROI, valor generado y contribución estratégica <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q8" value="5" onchange="updateProgress()"> El COE maximiza el valor del portafolio con modelo de optimización estratégica <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">9. ¿Cómo se gestionan los recursos (personas y presupuesto) a nivel portafolio?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q9" value="1" onchange="updateProgress()"> Cada proyecto gestiona sus recursos de forma independiente <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q9" value="2" onchange="updateProgress()"> Visibilidad parcial; sin optimización centralizada <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q9" value="3" onchange="updateProgress()"> Vista consolidada de capacidad y demanda de recursos del portafolio <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q9" value="4" onchange="updateProgress()"> Optimización activa con modelos de capacidad y priorización basada en datos <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q9" value="5" onchange="updateProgress()"> Planificación dinámica integrada a la estrategia de talento corporativo <span class="option-score">Nv 5</span></label>
+  <!-- QUESTIONNAIRE (collapsible, full width) -->
+  <div class="full">
+    <div class="card">
+      <div class="card-title">Cuestionario de evaluación — 18 preguntas · 6 dimensiones</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;">Las respuestas reflejan el estado actual de Inverfin. Podés ajustar cualquier respuesta y recalcular el resultado.</div>
+
+      <details>
+        <summary>🏛 Dimensión 1 — Gobernanza y estructura de decisión <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">1. ¿Cómo está estructurado el gobierno del portafolio de proyectos?</div>
+            <label class="opt"><input type="radio" name="q1" value="1" onchange="mark(this)"> Sin estructura formal; decisiones ad-hoc <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q1" value="2" onchange="mark(this)"> Proceso básico no documentado <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q1" value="3" onchange="mark(this)"> Comité único activo con CEO y directores <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q1" value="4" onchange="mark(this)"> Comités diferenciados: Portafolio y Innovación (ampliado) <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q1" value="5" onchange="mark(this)"> Gobernanza dinámica integrada a la estrategia corporativa <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">2. ¿Cómo se gestionan los casos de negocio y la alineación estratégica?</div>
+            <label class="opt"><input type="radio" name="q2" value="1" onchange="mark(this)"> Sin proceso de alineación ni evaluación formal <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q2" value="2" onchange="mark(this)"> Se considera informalmente al inicio <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q2" value="3" onchange="mark(this)"> Casos de negocio formales para iniciativas de alto impacto <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q2" value="4" onchange="mark(this)"> Todos los proyectos con score de alineación y revisión periódica <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q2" value="5" onchange="mark(this)"> COE optimiza el portafolio en tiempo real según estrategia <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">3. ¿Con qué profundidad el liderazgo revisa el portafolio?</div>
+            <label class="opt"><input type="radio" name="q3" value="1" onchange="mark(this)"> Solo ante crisis o auditorías <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q3" value="2" onchange="mark(this)"> Revisiones esporádicas sin estructura <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q3" value="3" onchange="mark(this)"> Reuniones regulares con agenda y tablero básico <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q3" value="4" onchange="mark(this)"> KPIs en tiempo real, decisiones documentadas y seguimiento de acuerdos <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q3" value="5" onchange="mark(this)"> Visibilidad continua integrada a la gestión estratégica ejecutiva <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>📋 Dimensión 2 — Metodología y estandarización <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">4. ¿Qué tan estandarizado es el ciclo de vida y las plantillas?</div>
+            <label class="opt"><input type="radio" name="q4" value="1" onchange="mark(this)"> Cada proyecto define su propio proceso <span class="opt-nv">Nv 1</span></label>
+            <label class="opt  selected"><input type="radio" name="q4" value="2" onchange="mark(this)"> Algunos estándares básicos con muchas variaciones <span class="opt-nv">Nv 2</span></label>
+            <label class="opt"><input type="radio" name="q4" value="3" onchange="mark(this)"> Ciclo de vida documentado y biblioteca centralizada <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q4" value="4" onchange="mark(this)"> Variantes por tipo de proyecto integradas a herramientas <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q4" value="5" onchange="mark(this)"> Metodología se optimiza continuamente con datos históricos <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">5. ¿Cómo se gestionan los riesgos a nivel proyecto y portafolio?</div>
+            <label class="opt"><input type="radio" name="q5" value="1" onchange="mark(this)"> Solo cuando ya se convirtieron en problemas <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q5" value="2" onchange="mark(this)"> Se identifican al inicio sin seguimiento sistemático <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q5" value="3" onchange="mark(this)"> Matriz de riesgos activa con probabilidad, impacto y mitigación <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q5" value="4" onchange="mark(this)"> Integrada al portafolio con alertas automatizadas <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q5" value="5" onchange="mark(this)"> Modelos predictivos con aprendizaje de proyectos anteriores <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">6. ¿Con qué consistencia se aplican marcos ágiles?</div>
+            <label class="opt"><input type="radio" name="q6" value="1" onchange="mark(this)"> No se aplican metodologías ágiles <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q6" value="2" onchange="mark(this)"> Algunos equipos aplican Scrum/Kanban sin coordinación <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q6" value="3" onchange="mark(this)"> Primeras células ágiles desplegadas con TI <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q6" value="4" onchange="mark(this)"> Células formales con cadencias, métricas y sponsor ejecutivo <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q6" value="5" onchange="mark(this)"> Agilidad a escala; distinción TI/negocio irrelevante <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>📊 Dimensión 3 — Métricas y analítica de portafolio <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">7. ¿Cómo es la capacidad de analítica e indicadores?</div>
+            <label class="opt"><input type="radio" name="q7" value="1" onchange="mark(this)"> Sin KPIs ni tableros; reportes manuales <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q7" value="2" onchange="mark(this)"> Excel con medición básica de cronograma y presupuesto <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q7" value="3" onchange="mark(this)"> Dominio Power BI; indicadores de negocio diseñados, tablero directivo activo <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q7" value="4" onchange="mark(this)"> Tablero en tiempo real con KPIs estandarizados y alertas automáticas <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q7" value="5" onchange="mark(this)"> Analítica predictiva con simulación de impacto de decisiones <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">8. ¿Cómo se mide y comunica el ROI de los proyectos?</div>
+            <label class="opt"><input type="radio" name="q8" value="1" onchange="mark(this)"> No se mide el valor generado <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q8" value="2" onchange="mark(this)"> ROI estimado al inicio; no se valida al cierre <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q8" value="3" onchange="mark(this)"> Medición de beneficios post-implementación en proyectos de alto impacto <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q8" value="4" onchange="mark(this)"> Dashboard ejecutivo con ROI, valor generado y contribución estratégica <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q8" value="5" onchange="mark(this)"> COE maximiza el valor del portafolio con modelo de optimización <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">9. ¿Cómo se gestionan recursos (personas y presupuesto) a nivel portafolio?</div>
+            <label class="opt"><input type="radio" name="q9" value="1" onchange="mark(this)"> Cada proyecto gestiona sus recursos de forma independiente <span class="opt-nv">Nv 1</span></label>
+            <label class="opt  selected"><input type="radio" name="q9" value="2" onchange="mark(this)"> Visibilidad parcial sin optimización centralizada <span class="opt-nv">Nv 2</span></label>
+            <label class="opt"><input type="radio" name="q9" value="3" onchange="mark(this)"> Vista consolidada de capacidad y demanda del portafolio <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q9" value="4" onchange="mark(this)"> Optimización activa con modelos de capacidad y priorización <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q9" value="5" onchange="mark(this)"> Planificación dinámica integrada a estrategia de talento corporativo <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>👥 Dimensión 4 — Talento y desarrollo de capacidades <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">10. ¿Cuál es el nivel de formación y certificación formal?</div>
+            <label class="opt"><input type="radio" name="q10" value="1" onchange="mark(this)"> Sin formación formal <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q10" value="2" onchange="mark(this)"> Certificaciones individuales sin programa institucional <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q10" value="3" onchange="mark(this)"> Plan de certificación activo (PMP, PMI-ACP) con rutas por rol <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q10" value="4" onchange="mark(this)"> Programa estructurado con OKRs de desarrollo y mentoring interno <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q10" value="5" onchange="mark(this)"> Academia COE con comunidad de práctica activa <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">11. ¿Cómo se define el desempeño y se retiene el conocimiento del COE?</div>
+            <label class="opt"><input type="radio" name="q11" value="1" onchange="mark(this)"> Sin métricas ni gestión del conocimiento <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q11" value="2" onchange="mark(this)"> Evaluación anual genérica; documentación reactiva <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q11" value="3" onchange="mark(this)"> KPIs por rol definidos; base de conocimiento activa <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q11" value="4" onchange="mark(this)"> OKRs del COE; base de conocimiento viva independiente de personas <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q11" value="5" onchange="mark(this)"> Conocimiento como activo estratégico; desempeño = valor al negocio <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">12. ¿Cómo percibe la alta dirección el rol del COE?</div>
+            <label class="opt"><input type="radio" name="q12" value="1" onchange="mark(this)"> Como carga administrativa o burocracia <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q12" value="2" onchange="mark(this)"> Útil para seguimiento; sin valor estratégico perceptible <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q12" value="3" onchange="mark(this)"> La valora como generadora de estándares; CEO preside el comité <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q12" value="4" onchange="mark(this)"> Alta dirección consulta al COE para decisiones de portafolio <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q12" value="5" onchange="mark(this)"> Socio estratégico esencial; presenta impacto al directorio trimestralmente <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>⚡ Dimensión 5 — Agilidad organizacional <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">13. ¿Cómo se gestionan los proyectos de innovación y el embudo de ideas?</div>
+            <label class="opt"><input type="radio" name="q13" value="1" onchange="mark(this)"> Sin proceso diferenciado para innovación <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q13" value="2" onchange="mark(this)"> Ideas identificadas sin embudo formal <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q13" value="3" onchange="mark(this)"> Comité de Innovación activo; aún acotado a directores y gerentes <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q13" value="4" onchange="mark(this)"> Comité ampliado a todos los niveles; proceso Lean con criterios claros <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q13" value="5" onchange="mark(this)"> COE conecta innovación con estrategia; cultura de experimentación instalada <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">14. ¿Cómo está instalada la cultura de mejora continua?</div>
+            <label class="opt"><input type="radio" name="q14" value="1" onchange="mark(this)"> No es parte de la cultura organizacional <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q14" value="2" onchange="mark(this)"> Iniciativas aisladas sin coordinación <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q14" value="3" onchange="mark(this)"> Oficina de mejora continua activa; COE promueve retrospectivas sistemáticas <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q14" value="4" onchange="mark(this)"> Programa formal con metas medibles y sponsor ejecutivo <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q14" value="5" onchange="mark(this)"> Mejora e innovación en el ADN organizacional gracias al COE <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">15. ¿Cómo interactúan los equipos de proyecto con el negocio?</div>
+            <label class="opt"><input type="radio" name="q15" value="1" onchange="mark(this)"> Poca interacción; negocio recibe entregable al final <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q15" value="2" onchange="mark(this)"> Reuniones periódicas sin co-creación <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q15" value="3" onchange="mark(this)"> Negocio participa activamente; TI y negocio coordinados <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q15" value="4" onchange="mark(this)"> Equipos integrados con Product Owners y backlogs compartidos <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q15" value="5" onchange="mark(this)"> Negocio co-lidera; distinción TI/negocio irrelevante <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>💡 Dimensión 6 — Conocimiento y valor estratégico <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">16. ¿Cómo se capturan y utilizan las lecciones aprendidas?</div>
+            <label class="opt"><input type="radio" name="q16" value="1" onchange="mark(this)"> No se documentan <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q16" value="2" onchange="mark(this)"> Se documentan al cierre pero no se consultan <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q16" value="3" onchange="mark(this)"> Base de conocimiento activa consultada en proyectos nuevos <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q16" value="4" onchange="mark(this)"> Lecciones integradas automáticamente a plantillas y procesos <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q16" value="5" onchange="mark(this)"> Sistema de gestión del conocimiento que aprende continuamente <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">17. ¿Cómo contribuye el COE a la transformación digital?</div>
+            <label class="opt"><input type="radio" name="q17" value="1" onchange="mark(this)"> Sin vínculo entre PMO y transformación digital <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q17" value="2" onchange="mark(this)"> Gestiona proyectos digitales sin rol estratégico <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q17" value="3" onchange="mark(this)"> COE coordina el portafolio digital con criterios de priorización <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q17" value="4" onchange="mark(this)"> COE lidera la hoja de ruta digital con métricas de impacto <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q17" value="5" onchange="mark(this)"> COE define la capacidad de transformación digital de la organización <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">18. ¿Tiene la organización una visión y roadmap COE para los próximos 3 años?</div>
+            <label class="opt"><input type="radio" name="q18" value="1" onchange="mark(this)"> Sin visión a largo plazo <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q18" value="2" onchange="mark(this)"> Intención de mejorar sin roadmap definido <span class="opt-nv">Nv 2</span></label>
+            <label class="opt  selected"><input type="radio" name="q18" value="3" onchange="mark(this)"> Plan estratégico PMO/COE 2026 aprobado con roadmap por fases <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q18" value="4" onchange="mark(this)"> Roadmap 2026-2028 con hitos, inversiones y métricas de madurez <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q18" value="5" onchange="mark(this)"> Visión COE integrada al plan estratégico corporativo de largo plazo <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+        <button class="recalc-btn" onclick="recalculate()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Recalcular resultado
+        </button>
+        <button class="print-btn" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Exportar PDF
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- D4: TALENTO -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">👥</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 4 — Talento y desarrollo de capacidades</h3>
-        <p>Competencias, certificaciones, desempeño y retención del conocimiento</p>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">10. ¿Cuál es el nivel de formación y certificación formal en gestión de proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q10" value="1" onchange="updateProgress()"> Sin formación formal en el equipo <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q10" value="2" onchange="updateProgress()"> Certificaciones individuales aisladas, sin programa institucional <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q10" value="3" onchange="updateProgress()"> Plan de certificación activo (PMP, PMI-ACP) con rutas por rol COE definidas <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q10" value="4" onchange="updateProgress()"> Programa estructurado con OKRs de desarrollo integrados y mentoring interno <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q10" value="5" onchange="updateProgress()"> Academia COE interna con comunidad de práctica activa y transferencia sistematizada <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">11. ¿Cómo se define el desempeño del equipo PMO/COE y se retiene el conocimiento?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q11" value="1" onchange="updateProgress()"> Sin métricas de desempeño ni gestión del conocimiento <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q11" value="2" onchange="updateProgress()"> Evaluación anual genérica; documentación reactiva ante salidas <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q11" value="3" onchange="updateProgress()"> KPIs por rol definidos y base de conocimiento activa consultada en proyectos nuevos <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q11" value="4" onchange="updateProgress()"> Gestión de desempeño con OKRs del COE; base de conocimiento viva independiente de personas <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q11" value="5" onchange="updateProgress()"> El conocimiento es un activo estratégico; el desempeño se correlaciona con valor al negocio <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">12. ¿Cómo percibe la alta dirección el rol del COE y cómo se comunica su valor?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q12" value="1" onchange="updateProgress()"> La PMO es vista como carga administrativa o burocracia <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q12" value="2" onchange="updateProgress()"> Útil para seguimiento; sin valor estratégico perceptible <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q12" value="3" onchange="updateProgress()"> La dirección la valora como generadora de estándares; el CEO preside el comité <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q12" value="4" onchange="updateProgress()"> La alta dirección consulta al COE para decisiones de portafolio con dashboard ejecutivo <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q12" value="5" onchange="updateProgress()"> El COE es socio estratégico esencial; presenta trimestralmente su impacto al directorio <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-  </div>
-
-  <!-- D5: AGILIDAD -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">⚡</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 5 — Agilidad organizacional</h3>
-        <p>Adaptación al cambio, innovación, mejora continua y co-creación con el negocio</p>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">13. ¿Cómo se gestionan los proyectos de innovación y el embudo de ideas?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q13" value="1" onchange="updateProgress()"> Sin proceso diferenciado para innovación <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q13" value="2" onchange="updateProgress()"> Se identifican ideas pero sin embudo formal de evaluación <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q13" value="3" onchange="updateProgress()"> Comité de Innovación activo gestiona el embudo de ideas; aún acotado a directores y gerentes <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q13" value="4" onchange="updateProgress()"> Comité ampliado a todos los sectores y niveles; proceso Lean con criterios claros de éxito <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q13" value="5" onchange="updateProgress()"> El COE conecta innovación con estrategia corporativa; cultura de experimentación instalada <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">14. ¿Cómo está instalada la cultura de mejora continua en la organización?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q14" value="1" onchange="updateProgress()"> La mejora continua no es parte de la cultura organizacional <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q14" value="2" onchange="updateProgress()"> Iniciativas aisladas sin coordinación central <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q14" value="3" onchange="updateProgress()"> Oficina de mejora continua activa; COE promueve retrospectivas y mejoras sistemáticas <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q14" value="4" onchange="updateProgress()"> Programa formal con metas medibles, sponsor ejecutivo y ciclos de mejora trimestrales <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q14" value="5" onchange="updateProgress()"> La innovación y mejora son ADN organizacional gracias al COE <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">15. ¿Cómo interactúan los equipos de proyecto con el negocio durante la ejecución?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q15" value="1" onchange="updateProgress()"> Poca interacción; el negocio recibe el entregable al final <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q15" value="2" onchange="updateProgress()"> Reuniones periódicas pero sin co-creación real <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q15" value="3" onchange="updateProgress()"> El negocio participa en revisiones y valida entregables; TI y negocio trabajan coordinados <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q15" value="4" onchange="updateProgress()"> Equipos integrados negocio-TI con Product Owners activos y backlogs compartidos <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q15" value="5" onchange="updateProgress()"> El negocio co-lidera los proyectos; la distinción TI/negocio es irrelevante <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-  </div>
-
-  <!-- D6: INNOVACIÓN ESTRATÉGICA -->
-  <div class="dimension-block">
-    <div class="dim-header">
-      <div class="dim-icon">💡</div>
-      <div class="dim-header-text">
-        <h3>Dimensión 6 — Gobernanza del conocimiento y valor estratégico</h3>
-        <p>Lecciones aprendidas, transformación digital y visión de largo plazo</p>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">16. ¿Cómo se capturan y utilizan las lecciones aprendidas de los proyectos?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q16" value="1" onchange="updateProgress()"> No se documentan lecciones aprendidas <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q16" value="2" onchange="updateProgress()"> Se documentan al cierre pero no se consultan en proyectos futuros <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q16" value="3" onchange="updateProgress()"> Base de conocimiento activa consultada al iniciar nuevos proyectos <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q16" value="4" onchange="updateProgress()"> Las lecciones se integran automáticamente a plantillas y procesos del COE <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q16" value="5" onchange="updateProgress()"> Sistema de gestión del conocimiento que aprende y mejora de forma continua <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">17. ¿Cómo contribuye el COE a la estrategia de transformación digital?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q17" value="1" onchange="updateProgress()"> Sin vínculo entre la PMO y la transformación digital <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q17" value="2" onchange="updateProgress()"> Gestiona algunos proyectos digitales pero sin rol estratégico <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q17" value="3" onchange="updateProgress()"> El COE coordina el portafolio digital con criterios de priorización definidos <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q17" value="4" onchange="updateProgress()"> El COE lidera la hoja de ruta digital con métricas de impacto estratégico <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q17" value="5" onchange="updateProgress()"> El COE define la capacidad de transformación digital de la organización <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-    <div class="question-block">
-      <div class="question-text">18. ¿Tiene la organización una visión clara y un roadmap para el COE en los próximos 3 años?</div>
-      <div class="options-list">
-        <label class="option-label"><input type="radio" name="q18" value="1" onchange="updateProgress()"> Sin visión a largo plazo para la PMO/COE <span class="option-score">Nv 1</span></label>
-        <label class="option-label"><input type="radio" name="q18" value="2" onchange="updateProgress()"> Intención de mejorar pero sin roadmap definido <span class="option-score">Nv 2</span></label>
-        <label class="option-label"><input type="radio" name="q18" value="3" onchange="updateProgress()"> Plan estratégico PMO/COE 2026 aprobado con roadmap por fases <span class="option-score">Nv 3</span></label>
-        <label class="option-label"><input type="radio" name="q18" value="4" onchange="updateProgress()"> Roadmap 2026-2028 con hitos, inversiones y métricas de madurez definidas <span class="option-score">Nv 4</span></label>
-        <label class="option-label"><input type="radio" name="q18" value="5" onchange="updateProgress()"> La visión COE está integrada al plan estratégico corporativo de largo plazo <span class="option-score">Nv 5</span></label>
-      </div>
-    </div>
-  </div>
-
-  <div class="sticky-bar">
-    <div>
-      <div class="progress-info"><span id="answered-count">0</span> de 18 preguntas respondidas</div>
-      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
-    </div>
-    <button class="btn btn-primary" id="calc-btn" onclick="calculateResults()" disabled>
-      Ver resultados →
-    </button>
-  </div>
-</div>
-
-<!-- ============ RESULTS ============ -->
-<div class="section" id="section-results">
-  <div class="result-hero">
-    <div>
-      <div style="font-size:10px;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.4);text-transform:uppercase;margin-bottom:7px;">Diagnóstico completado · Inverfin COE</div>
-      <h2 id="result-level-name">—</h2>
-      <p id="result-level-desc">—</p>
-      <div class="result-date" id="result-date"></div>
-    </div>
-    <div class="score-circle">
-      <div class="score-num" id="score-display">—</div>
-      <div class="score-label">de 5.0</div>
-    </div>
-  </div>
-
-  <div class="bars-card">
-    <h3>Resultado por dimensión</h3>
-    <div class="chart-row"><div class="chart-label">Gobernanza</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d1" style="width:0%"></div></div><div class="chart-score" id="score-d1">—</div></div>
-    <div class="chart-row"><div class="chart-label">Metodología</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d2" style="width:0%"></div></div><div class="chart-score" id="score-d2">—</div></div>
-    <div class="chart-row"><div class="chart-label">Métricas y analítica</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d3" style="width:0%"></div></div><div class="chart-score" id="score-d3">—</div></div>
-    <div class="chart-row"><div class="chart-label">Talento y capacidades</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d4" style="width:0%"></div></div><div class="chart-score" id="score-d4">—</div></div>
-    <div class="chart-row"><div class="chart-label">Agilidad organizacional</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d5" style="width:0%"></div></div><div class="chart-score" id="score-d5">—</div></div>
-    <div class="chart-row"><div class="chart-label">Conocimiento y valor</div><div class="chart-bar-bg"><div class="chart-bar-val" id="bar-d6" style="width:0%"></div></div><div class="chart-score" id="score-d6">—</div></div>
-  </div>
-
-  <div class="section-label" style="margin-bottom:10px;">Recomendaciones prioritarias</div>
-  <div class="recs-grid" id="recs-container"></div>
-
-  <div class="msg-box-result">
-    <p id="exec-message">—</p>
-  </div>
-
-  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-    <button class="print-btn" onclick="window.print()">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      Imprimir / Exportar PDF
-    </button>
-    <button class="btn btn-secondary" onclick="showSection('assessment', document.querySelector('.nav-tab:nth-child(2)'))">
-      ← Revisar respuestas
-    </button>
-  </div>
-</div>
-
-</div><!-- /content -->
+</div><!-- /page -->
 
 <script>
-const TOTAL = 18;
-const DIMS = [
-  { name:'Gobernanza', qs:[1,2,3] },
-  { name:'Metodología', qs:[4,5,6] },
-  { name:'Métricas', qs:[7,8,9] },
-  { name:'Talento', qs:[10,11,12] },
-  { name:'Agilidad', qs:[13,14,15] },
-  { name:'Conocimiento', qs:[16,17,18] }
-];
+  document.getElementById('eval-date').textContent = new Date().toLocaleDateString('es-PY', {year:'numeric',month:'long',day:'numeric'});
 
-// Pre-selected answers based on Inverfin's current state
-// q1: comité único CEO+directores = Nv3
-// q2: casos de negocio para alto impacto = Nv3
-// q3: reuniones regulares con tablero básico = Nv3
-// q4: metodología en proceso = Nv2
-// q5: matriz de riesgos existe = Nv3
-// q6: primeras células desplegando con TI = Nv3
-// q7: dominio BI + indicadores diseñados = Nv3
-// q8: ROI en alto impacto = Nv3
-// q9: vista parcial recursos = Nv2
-// q10: plan certificación = Nv3
-// q11: KPIs por rol = Nv3
-// q12: CEO preside comité = Nv3
-// q13: comité innovación acotado a directores = Nv3
-// q14: oficina mejora continua activa = Nv3
-// q15: TI y negocio coordinados = Nv3
-// q16: base conocimiento básica = Nv2-3
-// q17: COE coordina portafolio digital = Nv3
-// q18: plan estratégico 2026 aprobado = Nv3
-const PRESELECTED = {1:3,2:3,3:3,4:2,5:3,6:3,7:3,8:3,9:2,10:3,11:3,12:3,13:3,14:3,15:3,16:3,17:3,18:3};
-
-const LEVEL_NAMES = ['','Inicial','Básico','Definido','Gestionado','Optimizado'];
-const LEVEL_DESCS = [
-  '',
-  'Gestión reactiva y ad-hoc. Es el momento de definir los cimientos del COE.',
-  'PMO operativa con estándares iniciales. La estandarización es la prioridad inmediata.',
-  'Procesos y gobernanza formal activos. Inverfin está bien posicionada para escalar al nivel 4.',
-  'Gestión avanzada con KPIs sólidos. El COE genera valor medible y estratégico al negocio.',
-  'COE como habilitador estratégico. Innovación y mejora continua en el ADN corporativo.'
-];
-
-const RECS = {
-  2: [
-    {p:'ALTA',t:'Formalizar comité de portafolio',d:'El primer paso es separar el Comité de Portafolio del de Innovación, para que la alta dirección se enfoque en decisiones estratégicas de inversión y el comité de innovación se amplíe a más sectores.',ph:'Fase 1 · 2026',type:'high'},
-    {p:'ALTA',t:'Estandarizar ciclo de vida y plantillas',d:'Documentar el ciclo de vida estándar con fases, entregables y criterios de paso. Una biblioteca centralizada en SharePoint/ADO es el siguiente paso.',ph:'Fase 1 · 2026',type:'high'},
-    {p:'MEDIA',t:'Activar tablero de portafolio básico',d:'Con el dominio de Power BI ya existente, construir un tablero RAG (Rojo/Amarillo/Verde) por proyecto genera visibilidad ejecutiva inmediata.',ph:'Fase 1 · 2026',type:'med'},
-    {p:'BAJA',t:'Plan de certificaciones PMO',d:'Definir rutas de certificación (PMP, PMI-ACP) por rol COE y asignar presupuesto para al menos 2 certificaciones en 2026.',ph:'Fase 1 · 2026',type:'low'},
-  ],
-  3: [
-    {p:'ALTA',t:'Separar Comité de Portafolio e Innovación',d:'Crear un Comité de Portafolio focalizado en la alta dirección para decisiones estratégicas de inversión. Ampliar el Comité de Innovación a todos los niveles y sectores para capturar ideas de mayor alcance.',ph:'Fase 1 · 2026',type:'high'},
-    {p:'ALTA',t:'Formalizar la gobernanza del portafolio',d:'Documentar la gobernanza con roles, criterios de decisión y SLAs de escalamiento. La brecha identificada en gobernanza es el principal inhibidor para avanzar al nivel 4.',ph:'Fase 1 · 2026',type:'high'},
-    {p:'MEDIA',t:'Estandarizar KPIs en el tablero Power BI',d:'Con el dominio BI ya instalado, el siguiente paso es estandarizar los KPIs del portafolio (SPI, CPI, ROI realizado) y automatizar su captura desde Azure DevOps.',ph:'Fase 2 · 2027',type:'med'},
-    {p:'MEDIA',t:'Consolidar células ágiles con métricas',d:'Agregar métricas de velocidad y cadencias formales a las células ágiles que se están desplegando con TI. Nombrar Product Owners del negocio en cada célula.',ph:'Fase 2 · 2027',type:'med'},
-  ],
-  4: [
-    {p:'ALTA',t:'Implementar analítica predictiva',d:'Incorporar modelos de alerta temprana que anticipen riesgos de desviación antes de que ocurran, usando el histórico del portafolio ya disponible en Power BI.',ph:'Fase 3 · 2028',type:'high'},
-    {p:'MEDIA',t:'Ampliar comité de innovación a todos los niveles',d:'Si aún no está completo, garantizar que el Comité de Innovación incluya representantes de todos los sectores y niveles jerárquicos para maximizar la captura de ideas.',ph:'Fase 2 · 2027',type:'med'},
-    {p:'MEDIA',t:'Lanzar Academia COE',d:'Crear un programa interno de formación que no dependa de personas clave y transfiera el conocimiento del COE a toda la organización.',ph:'Fase 3 · 2028',type:'med'},
-    {p:'BAJA',t:'Integrar COE a estrategia corporativa',d:'Posicionar al COE como socio estratégico del Directorio con un reporte trimestral de valor generado y contribución a la estrategia.',ph:'Fase 3 · 2028',type:'low'},
-  ],
-};
-
-const EXEC_MSG = {
-  1: '"La organización parte de una base incipiente. El foco para 2026 debe ser establecer las estructuras fundamentales de gobernanza y estandarización."',
-  2: '"Tenemos estándares básicos. El objetivo 2026-2027 es consolidar la gobernanza formal del portafolio y activar el tablero ejecutivo en tiempo real."',
-  3: '"Inverfin tiene capacidades sólidas: dominio de BI, casos de negocio, comité activo presidido por el CEO y oficina de mejora continua. La brecha crítica es la gobernanza formal del portafolio. Separar el Comité de Portafolio del de Innovación y ampliar el segundo a todos los niveles es la acción que nos lleva del nivel 3 al 4 en 2027."',
-  4: '"El COE ya genera valor medible. El desafío es escalar hacia la excelencia operacional con analítica predictiva y una academia interna que multiplique las capacidades."',
-  5: '"El COE de Inverfin es un referente de excelencia. La mejora continua está en el ADN organizacional y el COE lidera la transformación digital como socio estratégico del Directorio."'
-};
-
-function showSection(id, tabEl) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('section-' + id).classList.add('active');
-  if (tabEl) tabEl.classList.add('active');
-}
-
-function getScore(q) {
-  const el = document.querySelector(`input[name="q${q}"]:checked`);
-  return el ? parseInt(el.value) : 0;
-}
-
-function updateProgress() {
-  let count = 0;
-  for (let i = 1; i <= TOTAL; i++) {
-    if (document.querySelector(`input[name="q${i}"]:checked`)) count++;
-  }
-  document.getElementById('answered-count').textContent = count;
-  document.getElementById('progress-fill').style.width = (count / TOTAL * 100) + '%';
-  document.getElementById('calc-btn').disabled = count < TOTAL;
-  document.querySelectorAll('.option-label').forEach(label => {
-    const input = label.querySelector('input[type="radio"]');
-    label.classList.toggle('selected', input && input.checked);
-  });
-}
-
-function calculateResults() {
-  const dimScores = DIMS.map(dim => {
-    const total = dim.qs.reduce((sum, q) => sum + getScore(q), 0);
-    return parseFloat((total / dim.qs.length).toFixed(2));
-  });
-  const overall = parseFloat((dimScores.reduce((a,b) => a+b,0) / dimScores.length).toFixed(2));
-  const level = Math.max(1, Math.min(5, Math.round(overall)));
-
-  document.getElementById('tab-results').style.display = '';
-  showSection('results', document.getElementById('tab-results'));
-
-  document.getElementById('score-display').textContent = overall.toFixed(1);
-  document.getElementById('result-level-name').textContent = `Nivel ${level} — ${LEVEL_NAMES[level]}`;
-  document.getElementById('result-level-desc').textContent = LEVEL_DESCS[level];
-  document.getElementById('result-date').textContent = 'Evaluado el ' + new Date().toLocaleDateString('es-PY', {year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('exec-message').textContent = EXEC_MSG[level] || EXEC_MSG[3];
-
-  setTimeout(() => {
-    dimScores.forEach((score, i) => {
-      document.getElementById(`bar-d${i+1}`).style.width = (score/5*100).toFixed(0) + '%';
-      document.getElementById(`score-d${i+1}`).textContent = score.toFixed(1);
+  function mark(input) {
+    const name = input.name;
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => {
+      r.closest('.opt').classList.toggle('selected', r.checked);
     });
-  }, 100);
+  }
 
-  const recs = RECS[Math.min(4, Math.max(2, level))] || RECS[3];
-  document.getElementById('recs-container').innerHTML = recs.map(r => `
-    <div class="rec-card rec-${r.type}">
-      <div class="rec-priority">${r.p} PRIORIDAD</div>
-      <h4>${r.t}</h4>
-      <p>${r.d}</p>
-      <span class="rec-tag">${r.ph}</span>
-    </div>
-  `).join('');
+  function recalculate() {
+    const DIMS = [[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18]];
+    const dimScores = DIMS.map(qs => {
+      const vals = qs.map(q => {
+        const el = document.querySelector(`[name="q${q}"]:checked`);
+        return el ? parseInt(el.value) : 0;
+      });
+      const answered = vals.filter(v => v > 0).length;
+      if (answered === 0) return 0;
+      return vals.reduce((a,b) => a+b, 0) / qs.length;
+    });
 
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+    const overall = dimScores.reduce((a,b) => a+b, 0) / dimScores.length;
+    const level = Math.max(1, Math.min(5, Math.round(overall)));
 
-// Apply preselected answers on load
-window.addEventListener('load', () => {
-  Object.entries(PRESELECTED).forEach(([q, val]) => {
-    const radio = document.querySelector(`input[name="q${q}"][value="${val}"]`);
-    if (radio) { radio.checked = true; }
-  });
-  updateProgress();
-});
+    const NAMES = ['','Inicial','Básico','Definido','Gestionado','Optimizado'];
+    const DESCS = [
+      '',
+      'Gestión reactiva y ad-hoc. Definir los cimientos del COE es la prioridad.',
+      'PMO operativa. La estandarización y visibilidad son la prioridad inmediata.',
+      'Procesos y gobernanza formal activos. Inverfin está bien posicionada para escalar al nivel 4.',
+      'Gestión avanzada con KPIs sólidos. El COE genera valor medible y estratégico.',
+      'COE como habilitador estratégico. Innovación y mejora continua en el ADN corporativo.'
+    ];
+
+    document.querySelector('.hero-name').textContent = `Nivel ${level} — ${NAMES[level]}`;
+    document.querySelector('.hero-desc').textContent = DESCS[level];
+    document.querySelector('.score-big').textContent = overall.toFixed(1);
+
+    const BAR_IDS = ['d1','d2','d3','d4','d5','d6'];
+    dimScores.forEach((s, i) => {
+      const pct = (s/5*100).toFixed(0);
+      const fill = document.querySelectorAll('.bar-fill')[i];
+      const scoreEl = document.querySelectorAll('.dim-score')[i];
+      fill.style.width = pct + '%';
+      fill.classList.toggle('gap', s < 3);
+      scoreEl.textContent = s.toFixed(1);
+    });
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
 </script>
 </body>
 </html>
