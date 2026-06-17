@@ -316,11 +316,11 @@
         <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
       </div>
       <div class="dim-row">
-        <div class="dim-top"><span class="dim-label">Customer Experience (CX)</span><span class="dim-score">1.5</span></div>
-        <div class="bar-bg"><div class="bar-fill  gap" style="width:30%"></div></div>
-        <div style="font-size:10px;color:var(--red);margin-top:3px;">Plan de Oficina CX en desarrollo · 2026</div>
+        <div class="dim-top"><span class="dim-label">Customer Experience (CX)</span><span class="dim-score" id="score-cx" style="color:var(--red);">2.0</span></div>
+        <div class="bar-bg"><div class="bar-fill gap" id="bar-cx" style="width:40%"></div></div>
       </div>
-      <div style="display:flex;gap:16px;margin-top:14px;font-size:11px;color:var(--gray-500);">
+      <div style="font-size:11px;color:var(--gray-500);margin-top:4px;margin-bottom:10px;">CX evaluada con 4 preguntas específicas (P19–P22) · Score actual: 2.0 / 5.0 · Brecha prioritaria</div>
+      <div style="display:flex;gap:16px;margin-top:4px;font-size:11px;color:var(--gray-500);">
         <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--navy);display:inline-block;"></span>En nivel o superior</span>
         <span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--red);display:inline-block;"></span>Brecha a atender</span>
       </div>
@@ -400,7 +400,7 @@
   <!-- QUESTIONNAIRE (collapsible, full width) -->
   <div class="full">
     <div class="card">
-      <div class="card-title">Cuestionario de evaluación — 18 preguntas · 6 dimensiones</div>
+      <div class="card-title">Cuestionario de evaluación — 22 preguntas · 7 dimensiones</div>
       <div style="font-size:12px;color:var(--gray-500);margin-bottom:14px;">Las respuestas reflejan el estado actual de Inverfin. Podés ajustar cualquier respuesta y recalcular el resultado.</div>
 
       <details>
@@ -583,7 +583,37 @@
         </div>
       </details>
 
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+      <details>
+        <summary>🎯 Dimensión 7 — Customer Experience (CX) <span class="chevron">▾</span></summary>
+        <div class="q-block">
+          <div class="q-item">
+            <div class="q-text">19. ¿Cómo se captura y usa la voz del cliente en la organización?</div>
+            <label class="opt"><input type="radio" name="q19" value="1" onchange="mark(this)"> Sin medición sistemática de la experiencia del cliente <span class="opt-nv">Nv 1</span></label>
+            <label class="opt"><input type="radio" name="q19" value="2" onchange="mark(this)"> Encuestas ocasionales sin proceso formal de seguimiento <span class="opt-nv">Nv 2</span></label>
+            <label class="opt selected"><input type="radio" name="q19" value="3" checked onchange="mark(this)"> Métricas de satisfacción definidas (NPS, CSAT) con seguimiento regular <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q19" value="4" onchange="mark(this)"> Voz del cliente integrada al diseño de productos y proyectos <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q19" value="5" onchange="mark(this)"> CX como ventaja competitiva; modelo predictivo de experiencia del cliente <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">20. ¿Existe una estructura formal para gestionar la experiencia del cliente?</div>
+            <label class="opt"><input type="radio" name="q20" value="1" onchange="mark(this)"> Sin roles ni responsables definidos de CX <span class="opt-nv">Nv 1</span></label>
+            <label class="opt selected"><input type="radio" name="q20" value="2" checked onchange="mark(this)"> Responsabilidad de CX dispersa entre áreas sin coordinación <span class="opt-nv">Nv 2</span></label>
+            <label class="opt"><input type="radio" name="q20" value="3" onchange="mark(this)"> Plan de Oficina CX en desarrollo con roles y metodología definida <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q20" value="4" onchange="mark(this)"> Oficina CX operativa con procesos, métricas y gobernanza establecida <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q20" value="5" onchange="mark(this)"> CX integrada a la estrategia corporativa y al portafolio de proyectos <span class="opt-nv">Nv 5</span></label>
+          </div>
+          <div class="q-item">
+            <div class="q-text">21. ¿Cómo impactan los proyectos del portafolio en la experiencia del cliente?</div>
+            <label class="opt"><input type="radio" name="q21" value="1" onchange="mark(this)"> El impacto en CX no se considera al priorizar o diseñar proyectos <span class="opt-nv">Nv 1</span></label>
+            <label class="opt selected"><input type="radio" name="q21" value="2" checked onchange="mark(this)"> Se considera informalmente en algunos proyectos relevantes <span class="opt-nv">Nv 2</span></label>
+            <label class="opt"><input type="radio" name="q21" value="3" onchange="mark(this)"> El caso de negocio de proyectos de alto impacto incluye métricas de CX <span class="opt-nv">Nv 3</span></label>
+            <label class="opt"><input type="radio" name="q21" value="4" onchange="mark(this)"> CX es criterio formal de priorización y evaluación post-implementación <span class="opt-nv">Nv 4</span></label>
+            <label class="opt"><input type="radio" name="q21" value="5" onchange="mark(this)"> El portafolio se optimiza maximizando valor de negocio y CX simultáneamente <span class="opt-nv">Nv 5</span></label>
+          </div>
+        </div>
+      </details>
+
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
         <button class="recalc-btn" onclick="recalculate()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
           Recalcular resultado
@@ -609,7 +639,7 @@
   }
 
   function recalculate() {
-    const DIMS = [[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18]];
+    const DIMS = [[1,2,3],[4,5,6],[7,8,9],[10,11,12],[13,14,15],[16,17,18],[19,20,21,22]];
     const dimScores = DIMS.map(qs => {
       const vals = qs.map(q => {
         const el = document.querySelector(`[name="q${q}"]:checked`);
@@ -638,13 +668,13 @@
     document.querySelector('.score-big').textContent = overall.toFixed(1);
 
     const BAR_IDS = ['d1','d2','d3','d4','d5','d6'];
+    const barIds = ['d1','d2','d3','d4','d5','d6','cx'];
+    const fills = document.querySelectorAll('.bar-fill');
+    const scores = document.querySelectorAll('.dim-score');
     dimScores.forEach((s, i) => {
       const pct = (s/5*100).toFixed(0);
-      const fill = document.querySelectorAll('.bar-fill')[i];
-      const scoreEl = document.querySelectorAll('.dim-score')[i];
-      fill.style.width = pct + '%';
-      fill.classList.toggle('gap', s < 3);
-      scoreEl.textContent = s.toFixed(1);
+      if (fills[i]) { fills[i].style.width = pct + '%'; fills[i].classList.toggle('gap', s < 3); }
+      if (scores[i]) { scores[i].textContent = s.toFixed(1); }
     });
 
     window.scrollTo({top: 0, behavior: 'smooth'});
